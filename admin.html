@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>پنل مدیریت — IN AMIR ZAREI MIND</title>
+<meta name="theme-color" content="#060606">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060606'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23ffffff' stroke-opacity='.35'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-weight='700' font-style='italic' font-size='34' text-anchor='middle' fill='%23f4f4f4'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@700;900&family=Pirata+One&family=UnifrakturCook:wght@700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060606;
+    --panel:#0d0d0d;
+    --panel-2:#111;
+    --field:#080808;
+    --ink:#f3f3f3;
+    --soft:#c9c9c9;
+    --muted:#8e8e8e;
+    --faint:#5f5f5f;
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.18);
+    --line-3:rgba(255,255,255,.34);
+    --font:"Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif;
+    --radius:18px;
+    --radius-sm:10px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{background:var(--bg);-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100svh;color:var(--ink);background:var(--bg);
+    font-family:var(--font);font-size:14px;line-height:1.8;font-weight:400;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  }
+  ::selection{background:var(--ink);color:#050505}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p,ol,ul{margin:0}
+  button,input,textarea{font-family:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .skip{position:fixed;top:10px;right:16px;z-index:100;background:var(--ink);color:#050505;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:600;transform:translateY(-200%);transition:transform .2s}
+  .skip:focus{transform:none}
+
+  .app{width:min(1480px,calc(100% - 48px));margin-inline:auto;padding-bottom:34px}
+
+  /* ---------- Top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;padding:26px 0 22px}
+  .brand{display:inline-flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{
+    width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;
+    border:1px solid rgba(255,255,255,.26);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;
+    font-size:1.3rem;line-height:1;padding-bottom:2px;transition:border-color .3s,background .3s,transform .5s var(--ease);
+  }
+  .brand:hover .brand-mark{border-color:rgba(255,255,255,.62);background:rgba(255,255,255,.05);transform:rotate(-8deg)}
+  .brand-text{display:flex;flex-direction:column;gap:4px;line-height:1}
+  .brand-text strong{font-size:11.5px;font-weight:600;letter-spacing:.28em;direction:ltr;color:var(--ink);white-space:nowrap}
+  .brand-text span{font-size:10.5px;font-weight:400;color:var(--muted);letter-spacing:.02em}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.025);font-size:11.5px;color:var(--muted);white-space:nowrap;
+  }
+  .pill i{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none;transition:background .25s,box-shadow .25s}
+  .pill[data-state="on"]{color:var(--ink);border-color:var(--line-2)}
+  .pill[data-state="on"] i{background:var(--ink);box-shadow:0 0 0 3px rgba(255,255,255,.13)}
+  .pill[data-state="read"]{color:var(--soft);border-color:var(--line-2)}
+  .pill[data-state="read"] i{background:#bdbdbd}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;
+    border-radius:999px;border:1px solid transparent;background:transparent;color:var(--ink);
+    font-size:12.5px;font-weight:500;line-height:1;white-space:nowrap;user-select:none;
+    transition:background .22s var(--ease),border-color .22s var(--ease),color .22s var(--ease),transform .16s var(--ease),opacity .2s;
+  }
+  .btn:active{transform:translateY(1px) scale(.985)}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:#070707;font-weight:600}
+  .btn-primary:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+  .btn-primary:active{transform:translateY(0) scale(.985)}
+  .btn-ghost{border-color:var(--line-2);color:var(--ink);background:rgba(255,255,255,.01)}
+  .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:var(--line-3);transform:translateY(-1px)}
+  .btn-ghost:active{transform:translateY(0) scale(.985)}
+  .btn-sm{height:34px;padding:0 13px;font-size:11.5px}
+  .btn[disabled]{opacity:.42;cursor:not-allowed;transform:none!important}
+  .btn[aria-busy="true"]{pointer-events:none}
+  @media (pointer:coarse){
+    .btn{min-height:44px}
+    .btn-sm{min-height:40px}
+    .pill{height:38px}
+  }
+
+  /* ---------- Workspace ---------- */
+  .workspace{display:grid;grid-template-columns:minmax(0,510px) minmax(0,1fr);gap:24px;align-items:start}
+  .editor{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.28);min-width:0;
+  }
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .card-head h2{font-size:14.5px;font-weight:600;line-height:1.6;letter-spacing:-.005em;color:var(--ink)}
+  .card-head p{margin-top:5px;font-size:11.5px;line-height:1.75;color:var(--muted);max-width:42ch}
+  .tag{
+    flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+    border:1px solid var(--line);font-size:10px;color:var(--faint);white-space:nowrap;
+  }
+
+  /* ---------- Connect ---------- */
+  .token-form{display:flex;gap:8px;align-items:stretch}
+  .token-form .input{flex:1 1 auto;min-width:0;font-size:12.5px;letter-spacing:.01em}
+  .token-form .btn{flex:none}
+  .form-msg{margin-top:10px;font-size:11.5px;line-height:1.75;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line-2);border-radius:10px;padding:8px 12px}
+  .connected{display:flex;flex-direction:column;gap:14px}
+  .connected-info{display:flex;align-items:flex-start;gap:10px}
+  .connected-info .dot{width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(255,255,255,.12);margin-top:9px;flex:none}
+  .connected-info strong{display:block;font-size:12.5px;font-weight:500;line-height:1.8;color:var(--ink);overflow-wrap:anywhere}
+  .connected-info small{display:block;margin-top:2px;font-size:11px;line-height:1.75;color:var(--muted)}
+  .connected-actions{display:flex;gap:8px;flex-wrap:wrap;padding-inline-start:17px}
+  .help{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+  .help summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:12px;font-weight:500;color:var(--soft);user-select:none;border-radius:6px;
+  }
+  .help summary::-webkit-details-marker{display:none}
+  .help summary::after{
+    content:"";width:7px;height:7px;border-inline-end:1.5px solid var(--muted);border-block-end:1.5px solid var(--muted);
+    transform:rotate(45deg);transition:transform .25s var(--ease);margin-inline-end:3px;flex:none;
+  }
+  .help[open] summary::after{transform:rotate(-135deg)}
+  .help summary:hover{color:var(--ink)}
+  .help-body{padding-top:14px}
+  .help ol{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:11px;padding:0}
+  .help li{counter-increment:step;position:relative;padding-inline-start:30px;font-size:11.5px;line-height:1.85;color:var(--muted)}
+  .help li::before{
+    content:counter(step);position:absolute;inset-inline-start:0;top:3px;width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;border:1px solid var(--line-2);font-size:10px;font-weight:500;color:var(--soft);line-height:1;
+  }
+  .help code,.help .mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:10.8px;direction:ltr;unicode-bidi:embed;color:var(--soft);background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
+  .help-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .help-note{font-size:10.8px;line-height:1.8;color:var(--faint);max-width:38ch}
+  .help-link{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line-2);font-size:11.5px;color:var(--ink);white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}
+  .help-link:hover{background:rgba(255,255,255,.06);border-color:var(--line-3);transform:translateY(-1px)}
+
+  /* ---------- Fields ---------- */
+  .fields{display:flex;flex-direction:column;gap:17px}
+  .field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .label-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .label{font-size:12.5px;font-weight:500;color:#e8e8e8;line-height:1.6}
+  .count{font-size:10px;color:var(--faint);direction:ltr;font-variant-numeric:tabular-nums;flex:none}
+  .hint{margin:0;font-size:11px;line-height:1.7;color:var(--faint);font-weight:300}
+  .input,.textarea{
+    display:block;width:100%;background:var(--field);border:1px solid var(--line);border-radius:var(--radius-sm);
+    color:var(--ink);padding:10px 13px;font-size:13.5px;font-weight:400;line-height:1.65;
+    direction:ltr;text-align:left;transition:border-color .2s,box-shadow .2s,background .2s;
+  }
+  .input{height:44px}
+  .textarea{min-height:96px;resize:vertical}
+  .input::placeholder,.textarea::placeholder{color:#4c4c4c}
+  .input:hover,.textarea:hover{border-color:rgba(255,255,255,.18)}
+  .input:focus,.textarea:focus{outline:none;border-color:rgba(255,255,255,.55);box-shadow:0 0 0 3px rgba(255,255,255,.07);background:#060606}
+  .input.is-invalid,.textarea.is-invalid{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.13)}
+
+  /* ---------- Fonts ---------- */
+  .font-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .font-opt{position:relative;display:block;cursor:pointer}
+  .font-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .font-card{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:82px;padding:11px 6px 9px;
+    background:var(--field);border:1px solid var(--line);border-radius:12px;text-align:center;
+    transition:border-color .2s,background .2s,transform .2s var(--ease);
+  }
+  .font-opt:hover .font-card{border-color:rgba(255,255,255,.24);transform:translateY(-1px)}
+  .font-opt input:checked + .font-card{border-color:var(--ink);background:rgba(255,255,255,.075);box-shadow:inset 0 0 0 1px var(--ink)}
+  .font-opt input:focus-visible + .font-card{outline:2px solid var(--ink);outline-offset:3px}
+  .font-sample{display:block;font-size:25px;line-height:1.15;color:var(--ink);white-space:nowrap}
+  .font-name{display:block;font-size:10px;color:var(--muted);line-height:1.4;white-space:nowrap;direction:ltr}
+  .font-pirata{font-family:"Pirata One",Georgia,serif;font-weight:400}
+  .font-fraktur{font-family:"UnifrakturCook",Georgia,serif;font-weight:700}
+  .font-grenze{font-family:"Grenze Gotisch",Georgia,serif;font-weight:900}
+
+  /* ---------- Range & switch ---------- */
+  .range{
+    -webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:0;cursor:pointer;direction:ltr;
+  }
+  .range::-webkit-slider-runnable-track{height:2px;background:rgba(255,255,255,.2);border-radius:2px}
+  .range::-moz-range-track{height:2px;background:rgba(255,255,255,.2);border-radius:2px}
+  .range::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);
+    border:2px solid #0b0b0b;box-shadow:0 0 0 1px rgba(255,255,255,.45);margin-top:-7px;transition:transform .18s var(--ease),box-shadow .18s;
+  }
+  .range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid #0b0b0b;box-shadow:0 0 0 1px rgba(255,255,255,.45);transition:transform .18s var(--ease),box-shadow .18s}
+  .range:hover::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 0 0 1px #fff,0 0 0 5px rgba(255,255,255,.1)}
+  .range:hover::-moz-range-thumb{transform:scale(1.12);box-shadow:0 0 0 1px #fff,0 0 0 5px rgba(255,255,255,.1)}
+  .range:focus-visible{outline:none}
+  .range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #050505,0 0 0 4px #fff}
+  .range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px #050505,0 0 0 4px #fff}
+  .val{font-size:11.5px;color:var(--soft);font-variant-numeric:tabular-nums;direction:rtl}
+  .switch-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:4px;padding-top:16px;border-top:1px solid var(--line)}
+  .switch-row .hint{margin-top:2px}
+  .switch{position:relative;display:inline-block;width:44px;height:26px;flex:none;cursor:pointer;direction:ltr}
+  .switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
+  .switch .track{position:absolute;inset:0;border-radius:999px;background:#1a1a1a;border:1px solid var(--line-2);transition:background .25s,border-color .25s}
+  .switch .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#8f8f8f;transition:transform .25s var(--ease),background .25s}
+  .switch input:checked + .track{background:var(--ink);border-color:var(--ink)}
+  .switch input:checked + .track::after{transform:translateX(18px);background:#070707}
+  .switch input:focus-visible + .track{outline:2px solid var(--ink);outline-offset:3px}
+  .switch:hover .track{border-color:rgba(255,255,255,.32)}
+  .switch input:checked:hover + .track{border-color:#fff}
+
+  /* ---------- Action bar ---------- */
+  .action-card{
+    position:sticky;bottom:14px;z-index:6;display:flex;flex-direction:column;gap:13px;padding:16px 18px;
+    background:rgba(13,13,13,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .save-state{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  .state-dot{width:7px;height:7px;border-radius:50%;margin-top:7px;flex:none;background:var(--faint);transition:background .25s,box-shadow .25s}
+  .state-dot[data-state="dirty"]{background:var(--ink);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+  .state-dot[data-state="clean"]{background:transparent;border:1px solid rgba(255,255,255,.45)}
+  .save-state strong{display:block;font-size:12px;font-weight:500;line-height:1.6;color:var(--ink)}
+  .save-state small{display:block;font-size:10.8px;line-height:1.7;color:var(--muted);margin-top:1px}
+  .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .actions .btn{flex:1 1 auto}
+  #publishBtn{flex-grow:1.25;padding-inline:22px}
+
+  /* ---------- Preview column ---------- */
+  .preview-col{min-width:0;position:sticky;top:22px}
+  .preview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding-inline:2px}
+  .preview-head h2{font-size:14px;font-weight:600;line-height:1.6;color:var(--ink)}
+  .preview-head p{margin-top:3px;font-size:11px;color:var(--muted);line-height:1.6}
+  .devices{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+  .device-btn{
+    height:28px;padding:0 13px;border-radius:999px;border:0;background:transparent;color:var(--muted);
+    font-size:11px;font-weight:500;line-height:1;transition:background .22s,color .22s;white-space:nowrap;
+  }
+  .device-btn:hover{color:var(--ink)}
+  .device-btn.is-active{background:var(--ink);color:#060606}
+  .device-btn:focus-visible{outline-offset:2px}
+  @media (pointer:coarse){.device-btn{height:38px;padding:0 15px}}
+  .browser{background:#0a0a0a;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .browser-bar{display:flex;align-items:center;gap:12px;height:36px;padding:0 14px;border-bottom:1px solid var(--line);background:#0c0c0c;direction:ltr}
+  .b-dots{display:inline-flex;gap:5px;flex:none}
+  .b-dots i{width:7px;height:7px;border-radius:50%;background:#333}
+  .b-dots i:nth-child(2){background:#444}
+  .b-url{
+    flex:1 1 auto;min-width:0;text-align:center;font-size:10px;color:var(--faint);letter-spacing:.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
+  }
+  .b-live{display:inline-flex;align-items:center;gap:5px;flex:none;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .b-live i{width:5px;height:5px;border-radius:50%;background:#bfbfbf}
+  .stage{
+    position:relative;width:100%;aspect-ratio:16/10;max-height:calc(100svh - 214px);
+    margin-inline:auto;background:#050505;transition:max-width .4s var(--ease),width .4s var(--ease);
+  }
+  .stage.is-mobile{width:min(390px,100%);aspect-ratio:390/844;box-shadow:0 0 0 1px var(--line)}
+  .stage iframe{display:block;width:100%;height:100%;border:0;background:#050505}
+
+  .page-foot{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-top:26px;padding-inline:2px;font-size:10.5px;color:var(--faint);line-height:1.8}
+  .page-foot a{color:var(--muted);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  .page-foot a:hover{color:var(--ink);border-color:var(--line-3)}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;z-index:90;left:50%;bottom:26px;transform:translate(-50%,18px);max-width:min(92vw,460px);
+    background:#f2f2f2;color:#080808;border-radius:14px;padding:11px 18px;font-size:12.5px;font-weight:500;line-height:1.8;
+    box-shadow:0 20px 60px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease);text-align:center;
+  }
+  .toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1180px){
+    .workspace{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:18px}
+  }
+  @media (max-width:1040px){
+    .app{width:min(820px,calc(100% - 40px))}
+    .workspace{grid-template-columns:minmax(0,1fr);gap:18px}
+    .preview-col{position:static;order:-1;top:auto}
+    .stage{aspect-ratio:16/9;max-height:56svh}
+    .stage.is-mobile{aspect-ratio:390/760;max-height:70svh}
+    .action-card{position:sticky;bottom:10px}
+  }
+  @media (max-width:640px){
+    .app{width:calc(100% - 28px);padding-bottom:24px}
+    .topbar{padding:18px 0 16px;gap:12px}
+    .brand-mark{width:36px;height:36px;font-size:1.15rem}
+    .brand-text strong{font-size:10.5px;letter-spacing:.24em}
+    .brand-text span{font-size:9.5px}
+    .top-actions{gap:8px}
+    .top-actions .pill{height:32px;padding:0 11px;font-size:10.5px}
+    .top-actions .btn{height:34px;padding:0 12px;font-size:11px}
+    .card{padding:17px;border-radius:16px}
+    .card-head{margin-bottom:15px}
+    .token-form{flex-direction:column}
+    .token-form .btn{width:100%}
+    .connected-actions{padding-inline-start:0}
+    .connected-actions .btn{flex:1 1 auto}
+    .help summary{font-size:11.5px}
+    .font-grid{gap:6px}
+    .font-card{min-height:76px;padding:9px 4px 8px}
+    .font-sample{font-size:22px}
+    .font-name{font-size:9px;letter-spacing:-.01em}
+    .preview-head{align-items:center;margin-bottom:10px}
+    .preview-head p{display:none}
+    .stage{aspect-ratio:4/3;max-height:50svh}
+    .stage.is-mobile{aspect-ratio:390/700;max-height:64svh}
+    .b-url{font-size:9px}
+    .action-card{padding:13px;border-radius:16px;gap:11px}
+    .actions{gap:7px}
+    .actions .btn{font-size:11.5px;padding:0 13px;height:42px;flex:1 1 calc(50% - 4px)}
+    #publishBtn{flex:1 1 100%;order:-1;height:44px}
+    .toast{bottom:14px;font-size:12px;padding:10px 15px}
+  }
+  @media (max-width:360px){
+    .app{width:calc(100% - 22px)}
+    .card{padding:14px}
+    .font-sample{font-size:20px}
+    .brand-text strong{letter-spacing:.18em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#editor">رفتن به ویرایشگر</a>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="IN AMIR ZAREI MIND — صفحهٔ اصلی">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-text">
+        <strong>IN AMIR ZAREI MIND</strong>
+        <span>پنل مدیریت</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <span class="pill" id="connPill" data-state="off" role="status" aria-live="polite">
+        <i aria-hidden="true"></i><span id="connPillText">اتصال برقرار نیست</span>
+      </span>
+      <a class="btn btn-ghost btn-sm" href="./" target="_blank" rel="noopener">مشاهدهٔ سایت <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ================= Editor ================= -->
+    <section class="editor" id="editor" aria-label="ویرایش محتوا">
+
+      <!-- Connection -->
+      <article class="card" id="connectCard">
+        <div class="card-head">
+          <div>
+            <h2>اتصال به گیت‌هاب</h2>
+            <p>برای انتشار مستقیم روی سایت، یک توکن شخصی گیت‌هاب لازم است. توکن فقط در همین مرورگر ذخیره می‌شود و جایی در کد سایت نوشته نمی‌شود.</p>
+          </div>
+        </div>
+
+        <div id="tokenForm" class="token-form">
+          <label class="sr-only" for="tokenInput">توکن گیت‌هاب</label>
+          <input id="tokenInput" class="input" type="password" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="connectHelp">
+          <button id="connectBtn" class="btn btn-primary" type="button">بررسی و اتصال</button>
+        </div>
+        <p id="connectError" class="form-msg" role="alert" hidden></p>
+
+        <div id="connectedBox" class="connected" hidden>
+          <div class="connected-info">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <strong>متصل به <span dir="ltr">amirzaareiii6-lgtm/amir-zarei-mind</span></strong>
+              <small id="tokenMeta">توکن در همین مرورگر ذخیره شده است.</small>
+            </div>
+          </div>
+          <div class="connected-actions">
+            <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">به‌روزرسانی از گیت‌هاب</button>
+            <button id="disconnectBtn" class="btn btn-ghost btn-sm" type="button">قطع اتصال</button>
+          </div>
+        </div>
+
+        <details class="help" id="connectHelp">
+          <summary>راهنمای ساخت توکن (یک‌بار برای همیشه)</summary>
+          <div class="help-body">
+            <ol>
+              <li>وارد حساب گیت‌هاب خودت شو و صفحهٔ ساخت توکن را باز کن.</li>
+              <li>در بخش <span class="mono">Repository access</span> گزینهٔ <span class="mono">Only select repositories</span> را بزن و ریپوی <span class="mono">amirzaareiii6-lgtm/amir-zarei-mind</span> را انتخاب کن.</li>
+              <li>در <span class="mono">Repository permissions</span> کنار <span class="mono">Contents</span> مقدار <span class="mono">Read and write</span> را انتخاب کن. (بقیهٔ دسترسی‌ها لازم نیست.)</li>
+              <li>روی <span class="mono">Generate token</span> بزن، توکن ساخته‌شده را کپی کن و در کادر بالا بچسبان؛ توکن با <span class="mono">github_pat_</span> شروع می‌شود.</li>
+            </ol>
+            <div class="help-foot">
+              <span class="help-note">هر وقت خواستی می‌توانی با «قطع اتصال» توکن را از این مرورگر حذف کنی یا در گیت‌هاب منقضی/پاکش کنی.</span>
+              <a class="help-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ساخت توکن جدید <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <!-- Texts -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>متن‌های صفحه</h2>
+            <p>چیزهایی که روی صفحهٔ اول دیده می‌شوند. متن‌ها انگلیسی و چپ‌به‌راست هستند.</p>
+          </div>
+          <span class="tag">صفحهٔ اول</span>
+        </div>
+        <div class="fields">
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-eyebrow">متن بالای عنوان</label>
+              <span class="count" data-count-for="eyebrow"></span>
+            </div>
+            <input class="input" id="f-eyebrow" data-field="eyebrow" type="text" dir="ltr" maxlength="44" autocomplete="off" spellcheck="false" placeholder="Welcome to the inside">
+            <p class="hint">خط ریز بالای عنوان اصلی</p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-titleTop">عنوان — خط اول</label>
+              <span class="count" data-count-for="titleTop"></span>
+            </div>
+            <input class="input" id="f-titleTop" data-field="titleTop" type="text" dir="ltr" maxlength="12" autocomplete="off" spellcheck="false" placeholder="IN">
+            <p class="hint">معمولاً کلمهٔ IN</p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-titleMain">عنوان — خط اصلی</label>
+              <span class="count" data-count-for="titleMain"></span>
+            </div>
+            <input class="input" id="f-titleMain" data-field="titleMain" type="text" dir="ltr" maxlength="18" autocomplete="off" spellcheck="false" placeholder="AMIR ZAREI">
+            <p class="hint">بزرگ‌ترین خط؛ کوتاه‌تر بهتر است. اگر طولانی‌تر شود، خودکار کوچک می‌شود.</p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-titleBottom">عنوان — خط آخر</label>
+              <span class="count" data-count-for="titleBottom"></span>
+            </div>
+            <input class="input" id="f-titleBottom" data-field="titleBottom" type="text" dir="ltr" maxlength="12" autocomplete="off" spellcheck="false" placeholder="MIND">
+            <p class="hint">مثلاً MIND</p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-tagline">متن معرفی</label>
+              <span class="count" data-count-for="tagline"></span>
+            </div>
+            <textarea class="textarea" id="f-tagline" data-field="tagline" dir="ltr" rows="3" maxlength="190" autocomplete="off" spellcheck="false" placeholder="A quiet corner of the internet for the thoughts, dreams and details of Amir Zarei."></textarea>
+            <p class="hint">یک یا دو جملهٔ کوتاه زیر عنوان</p>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-status">وضعیت (قرص پایین صفحه)</label>
+              <span class="count" data-count-for="status"></span>
+            </div>
+            <input class="input" id="f-status" data-field="status" type="text" dir="ltr" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Chapter I — Opening soon">
+            <p class="hint">مثلاً Chapter I — Opening soon</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Footer -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>پابرگ</h2>
+            <p>سه بخش باریک پایین صفحه.</p>
+          </div>
+        </div>
+        <div class="fields">
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-footerLeft">پابرگ — سمت چپ</label>
+              <span class="count" data-count-for="footerLeft"></span>
+            </div>
+            <input class="input" id="f-footerLeft" data-field="footerLeft" type="text" dir="ltr" maxlength="32" autocomplete="off" spellcheck="false" placeholder="© 2026 Amir Zarei">
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-footerCenter">پابرگ — وسط</label>
+              <span class="count" data-count-for="footerCenter"></span>
+            </div>
+            <input class="input" id="f-footerCenter" data-field="footerCenter" type="text" dir="ltr" maxlength="36" autocomplete="off" spellcheck="false" placeholder="Designed in monochrome">
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="f-footerRight">پابرگ — سمت راست</label>
+              <span class="count" data-count-for="footerRight"></span>
+            </div>
+            <input class="input" id="f-footerRight" data-field="footerRight" type="text" dir="ltr" maxlength="32" autocomplete="off" spellcheck="false" placeholder="All rights reserved">
+            <p class="hint">کنار خط «Owner access» در سمت راست قرار می‌گیرد.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Appearance -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>ظاهر و فونت</h2>
+            <p>فونت گوتیک عنوان، هالهٔ نور پشت آن و بافت فیلم.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" id="fontLabel">فونت عنوان</span>
+          <div class="font-grid" role="radiogroup" aria-labelledby="fontLabel">
+            <label class="font-opt">
+              <input type="radio" name="font" value="pirata" checked>
+              <span class="font-card">
+                <span class="font-sample font-pirata" dir="ltr" aria-hidden="true">AMIR</span>
+                <span class="font-name">Pirata One</span>
+              </span>
+              <span class="sr-only">Pirata One — پیش‌فرض</span>
+            </label>
+            <label class="font-opt">
+              <input type="radio" name="font" value="fraktur">
+              <span class="font-card">
+                <span class="font-sample font-fraktur" dir="ltr" aria-hidden="true">AMIR</span>
+                <span class="font-name">UnifrakturCook</span>
+              </span>
+              <span class="sr-only">UnifrakturCook</span>
+            </label>
+            <label class="font-opt">
+              <input type="radio" name="font" value="grenze">
+              <span class="font-card">
+                <span class="font-sample font-grenze" dir="ltr" aria-hidden="true">AMIR</span>
+                <span class="font-name">Grenze Gotisch</span>
+              </span>
+              <span class="sr-only">Grenze Gotisch</span>
+            </label>
+          </div>
+          <p class="hint">هر سه فونت گوتیک هستند؛ Pirata One تمیزترین و شبیه‌ترین به حال‌وهوای Chrome Hearts است.</p>
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <div class="label-row">
+            <label class="label" for="glowInput">شدت هالهٔ نور</label>
+            <output id="glowOut" class="val" for="glowInput">۵۵٪</output>
+          </div>
+          <input id="glowInput" class="range" type="range" min="0" max="100" step="1" value="55">
+          <p class="hint">حلقهٔ نور پشت عنوان؛ صفر یعنی بدون هاله</p>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <span class="label" id="grainLabel">بافت فیلم (نویز)</span>
+            <p class="hint">ذرات ریز خاکستری روی کل صفحه</p>
+          </div>
+          <label class="switch">
+            <input id="grainInput" type="checkbox" checked aria-labelledby="grainLabel">
+            <span class="track" aria-hidden="true"></span>
+          </label>
+        </div>
+      </article>
+
+      <!-- Actions -->
+      <div class="card action-card" role="group" aria-label="ذخیره و انتشار">
+        <div class="save-state">
+          <span class="state-dot" id="stateDot" data-state="clean" aria-hidden="true"></span>
+          <div>
+            <strong id="stateTitle">آماده</strong>
+            <small id="stateDetail">در حال بررسی نسخهٔ آنلاین…</small>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="resetBtn" class="btn btn-ghost" type="button">بازگردانی به پیش‌فرض</button>
+          <button id="draftBtn" class="btn btn-ghost" type="button">ذخیرهٔ پیش‌نویس</button>
+          <button id="publishBtn" class="btn btn-primary" type="button"><span class="btn-label">انتشار در سایت</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Live preview ================= -->
+    <section class="preview-col" aria-label="پیش‌نمایش زنده">
+      <div class="preview-head">
+        <div>
+          <h2>پیش‌نمایش زنده</h2>
+          <p>همان چیزی که بازدیدکننده می‌بیند؛ هم‌زمان با ویرایش به‌روز می‌شود.</p>
+        </div>
+        <div class="devices" role="group" aria-label="اندازهٔ پیش‌نمایش">
+          <button class="device-btn is-active" type="button" data-view="desktop" aria-pressed="true">دسکتاپ</button>
+          <button class="device-btn" type="button" data-view="mobile" aria-pressed="false">موبایل</button>
+        </div>
+      </div>
+      <div class="browser">
+        <div class="browser-bar" aria-hidden="true">
+          <span class="b-dots"><i></i><i></i><i></i></span>
+          <span class="b-url">amirzaareiii6-lgtm.github.io/amir-zarei-mind</span>
+          <span class="b-live"><i></i>Live</span>
+        </div>
+        <div class="stage" id="stage">
+          <iframe id="previewFrame" src="index.html" title="پیش‌نمایش صفحهٔ اصلی" loading="eager"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <span>پنل مدیریت فقط برای صاحب سایت است؛ این صفحه در جستجوگرها نمایش داده نمی‌شود.</span>
+    <span>فایل محتوا: <a href="content.json" target="_blank" rel="noopener" dir="ltr">content.json</a></span>
+  </footer>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     Config & defaults (must match index.html)
+  ------------------------------------------------------------------ */
+  var CFG = {
+    owner: "amirzaareiii6-lgtm",
+    repo: "amir-zarei-mind",
+    branch: "main",
+    path: "content.json",
+    raw: "https://raw.githubusercontent.com/amirzaareiii6-lgtm/amir-zarei-mind/main/content.json"
+  };
+  var API = "https://api.github.com";
+
+  var DEFAULTS = {
+    eyebrow: "Welcome to the inside",
+    titleTop: "IN",
+    titleMain: "AMIR ZAREI",
+    titleBottom: "MIND",
+    tagline: "A quiet corner of the internet for the thoughts, dreams and details of Amir Zarei.",
+    status: "Chapter I — Opening soon",
+    footerLeft: "© 2026 Amir Zarei",
+    footerCenter: "Designed in monochrome",
+    footerRight: "All rights reserved",
+    font: "pirata",
+    glow: 55,
+    grain: true
+  };
+  var FONTS = ["pirata", "fraktur", "grenze"];
+  var TEXT_KEYS = ["eyebrow", "titleTop", "titleMain", "titleBottom", "tagline", "status", "footerLeft", "footerCenter", "footerRight"];
+  var LABELS = {
+    eyebrow: "متن بالای عنوان",
+    titleTop: "عنوان — خط اول",
+    titleMain: "عنوان — خط اصلی",
+    titleBottom: "عنوان — خط آخر",
+    tagline: "متن معرفی",
+    status: "وضعیت",
+    footerLeft: "پابرگ — سمت چپ",
+    footerCenter: "پابرگ — وسط",
+    footerRight: "پابرگ — سمت راست"
+  };
+  var TOKEN_KEY = "az_admin_token";
+  var DRAFT_KEY = "az_admin_draft";
+
+  /* ------------------------------------------------------------------
+     DOM
+  ------------------------------------------------------------------ */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $$(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  var frame = $("#previewFrame");
+  var stage = $("#stage");
+  var fieldEls = {};
+  var fontRadios = $$('input[name="font"]');
+  var glowInput = $("#glowInput");
+  var glowOut = $("#glowOut");
+  var grainInput = $("#grainInput");
+  var tokenInput = $("#tokenInput");
+  var connectBtn = $("#connectBtn");
+  var tokenForm = $("#tokenForm");
+  var connectedBox = $("#connectedBox");
+  var connectError = $("#connectError");
+  var tokenMeta = $("#tokenMeta");
+  var refreshBtn = $("#refreshBtn");
+  var disconnectBtn = $("#disconnectBtn");
+  var publishBtn = $("#publishBtn");
+  var draftBtn = $("#draftBtn");
+  var resetBtn = $("#resetBtn");
+  var stateTitle = $("#stateTitle");
+  var stateDetail = $("#stateDetail");
+  var stateDot = $("#stateDot");
+  var connPill = $("#connPill");
+  var connPillText = $("#connPillText");
+  var toastEl = $("#toast");
+
+  TEXT_KEYS.forEach(function(k){ fieldEls[k] = document.getElementById("f-" + k); });
+
+  /* ------------------------------------------------------------------
+     State
+  ------------------------------------------------------------------ */
+  var token = "";
+  var connected = false;
+  var readOnly = false;
+  var sha = null;
+  var baseline = null;        // JSON string of the live online content
+  var bootUntouched = true;   // becomes false on the first user edit
+  var busyPublish = false;
+  var draftTimer = 0;
+  var toastTimer = 0;
+
+  /* ------------------------------------------------------------------
+     Small helpers
+  ------------------------------------------------------------------ */
+  function faDigits(v){
+    return String(v).replace(/[0-9]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[+d]; });
+  }
+  function clampGlow(v){
+    var g = Number(v);
+    if (!isFinite(g)) g = DEFAULTS.glow;
+    return Math.max(0, Math.min(100, Math.round(g)));
+  }
+  function faTime(date){
+    try {
+      return faDigits(new Intl.DateTimeFormat("fa-IR", {hour: "2-digit", minute: "2-digit"}).format(date || new Date()));
+    } catch (e) {
+      var d = date || new Date();
+      return faDigits(("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2));
+    }
+  }
+  function lsGet(k){ try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsRemove(k){ try { localStorage.removeItem(k); } catch (e) {} }
+
+  function ghHeaders(t){
+    return {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + t,
+      "X-GitHub-Api-Version": "2022-11-28"
+    };
+  }
+  function b64ToUtf8(b64){
+    var bin = atob(String(b64 || "").replace(/\s+/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+  function utf8ToB64(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = "", chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){
+      toastEl.classList.remove("is-on");
+      toastTimer = 0;
+    }, 3900);
+  }
+
+  /* ------------------------------------------------------------------
+     Content model
+  ------------------------------------------------------------------ */
+  function currentFont(){
+    for (var i = 0; i < fontRadios.length; i++) if (fontRadios[i].checked) return fontRadios[i].value;
+    return "pirata";
+  }
+
+  // Reads the editor exactly as it stands (same key order as coerce()).
+  function snapshot(){
+    var o = {};
+    TEXT_KEYS.forEach(function(k){ o[k] = fieldEls[k] ? fieldEls[k].value.trim() : DEFAULTS[k]; });
+    return {
+      eyebrow: o.eyebrow,
+      titleTop: o.titleTop,
+      titleMain: o.titleMain,
+      titleBottom: o.titleBottom,
+      tagline: o.tagline,
+      status: o.status,
+      footerLeft: o.footerLeft,
+      footerCenter: o.footerCenter,
+      footerRight: o.footerRight,
+      font: currentFont(),
+      glow: clampGlow(glowInput.value),
+      grain: !!grainInput.checked
+    };
+  }
+
+  // Normalises incoming/live content the same way index.html does.
+  function coerce(raw){
+    raw = (raw && typeof raw === "object") ? raw : {};
+    function s(k){
+      var v = (typeof raw[k] === "string") ? raw[k].trim() : "";
+      return v || DEFAULTS[k];
+    }
+    var font = FONTS.indexOf(raw.font) > -1 ? raw.font : "pirata";
+    return {
+      eyebrow: s("eyebrow"),
+      titleTop: s("titleTop"),
+      titleMain: s("titleMain"),
+      titleBottom: s("titleBottom"),
+      tagline: s("tagline"),
+      status: s("status"),
+      footerLeft: s("footerLeft"),
+      footerCenter: s("footerCenter"),
+      footerRight: s("footerRight"),
+      font: font,
+      glow: clampGlow(raw.glow === undefined || raw.glow === null || raw.glow === "" ? DEFAULTS.glow : raw.glow),
+      grain: raw.grain !== false
+    };
+  }
+
+  /* ------------------------------------------------------------------
+     Form <-> preview
+  ------------------------------------------------------------------ */
+  function applyToForm(c, opts){
+    opts = opts || {};
+    var src = (c && typeof c === "object") ? c : {};
+
+    TEXT_KEYS.forEach(function(k){
+      var v = src[k];
+      var el = fieldEls[k];
+      el.value = (typeof v === "string") ? v : DEFAULTS[k];
+      el.classList.remove("is-invalid");
+      el.removeAttribute("aria-invalid");
+    });
+
+    var f = FONTS.indexOf(src.font) > -1 ? src.font : "pirata";
+    fontRadios.forEach(function(r){ r.checked = (r.value === f); });
+
+    var g = clampGlow(src.glow === undefined || src.glow === null || src.glow === "" ? DEFAULTS.glow : src.glow);
+    glowInput.value = String(g);
+    glowOut.textContent = faDigits(g) + "٪";
+    grainInput.checked = src.grain !== false;
+
+    if (opts.clearDraft) {
+      cancelDraftTimer();
+      lsRemove(DRAFT_KEY);
+    }
+    updateCounts();
+    sendPreview();
+  }
+
+  function sendPreview(){
+    if (!frame || !frame.contentWindow) return;
+    try {
+      frame.contentWindow.postMessage({ type: "az:preview", content: snapshot() }, "*");
+    } catch (e) { /* iframe not ready yet */ }
+  }
+
+  function updateCounts(){
+    $$(".count[data-count-for]").forEach(function(el){
+      var k = el.getAttribute("data-count-for");
+      var field = fieldEls[k];
+      if (!field) return;
+      el.textContent = faDigits(field.value.length) + " / " + faDigits(field.maxLength);
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Local draft (this browser only)
+  ------------------------------------------------------------------ */
+  function readDraft(){
+    var raw = lsGet(DRAFT_KEY);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object" && o.content && typeof o.content === "object") return o;
+    } catch (e) {}
+    return null;
+  }
+  function cancelDraftTimer(){
+    if (draftTimer) { clearTimeout(draftTimer); draftTimer = 0; }
+  }
+  function scheduleDraft(){
+    cancelDraftTimer();
+    draftTimer = setTimeout(function(){
+      draftTimer = 0;
+      lsSet(DRAFT_KEY, JSON.stringify({ content: snapshot(), savedAt: Date.now() }));
+    }, 450);
+  }
+  function saveDraft(silent){
+    cancelDraftTimer();
+    var ok = lsSet(DRAFT_KEY, JSON.stringify({ content: snapshot(), savedAt: Date.now() }));
+    if (!silent) toast(ok ? "پیش‌نویس در همین مرورگر ذخیره شد." : "ذخیرهٔ پیش‌نویس ممکن نشد (حافظهٔ مرورگر در دسترس نیست).");
+    return ok;
+  }
+
+  /* ------------------------------------------------------------------
+     Save state line
+  ------------------------------------------------------------------ */
+  function updateSaveState(mode, when){
+    if (mode === "published") {
+      stateDot.setAttribute("data-state", "clean");
+      stateTitle.textContent = "منتشر شد";
+      stateDetail.textContent = "آخرین انتشار: " + faTime(when) + " — سایت تا چند لحظه به‌روز می‌شود.";
+      return;
+    }
+    if (baseline === null) {
+      stateDot.setAttribute("data-state", "clean");
+      stateTitle.textContent = "نسخهٔ آنلاین در دسترس نیست";
+      stateDetail.textContent = "متن‌ها در همین مرورگر ذخیره می‌شوند؛ برای انتشار، توکن گیت‌هاب را وصل کن.";
+      return;
+    }
+    var isDirty = JSON.stringify(snapshot()) !== baseline;
+    if (isDirty) {
+      stateDot.setAttribute("data-state", "dirty");
+      stateTitle.textContent = "تغییرات ذخیره‌نشده";
+      stateDetail.textContent = connected
+        ? "برای اعمال روی سایت، «انتشار در سایت» را بزن."
+        : "پیش‌نویس در همین مرورگر ذخیره می‌شود؛ برای انتشار، توکن گیت‌هاب را وصل کن.";
+    } else {
+      stateDot.setAttribute("data-state", "clean");
+      stateTitle.textContent = "همه‌چیز به‌روز است";
+      stateDetail.textContent = "نسخهٔ این ویرایشگر با نسخهٔ آنلاین سایت یکی است.";
+    }
+  }
+
+  function onEdit(){
+    bootUntouched = false;
+    updateCounts();
+    sendPreview();
+    updateSaveState();
+    scheduleDraft();
+  }
+
+  /* ------------------------------------------------------------------
+     Connection UI
+  ------------------------------------------------------------------ */
+  function clearConnectError(){
+    connectError.hidden = true;
+    connectError.textContent = "";
+  }
+  function showConnectError(msg){
+    connectError.textContent = msg;
+    connectError.hidden = false;
+  }
+  function updateConnectUI(){
+    tokenForm.hidden = connected;
+    connectedBox.hidden = !connected;
+    connPill.setAttribute("data-state", connected ? (readOnly ? "read" : "on") : "off");
+    connPillText.textContent = connected ? (readOnly ? "فقط خواندن" : "متصل به گیت‌هاب") : "اتصال برقرار نیست";
+    if (connected) {
+      tokenInput.value = "";
+      tokenInput.classList.remove("is-invalid");
+      tokenInput.removeAttribute("aria-invalid");
+      tokenMeta.textContent = readOnly
+        ? "این توکن فقط اجازهٔ خواندن دارد؛ برای انتشار باید در تنظیمات توکن، Contents را Read and write کنی."
+        : "توکن در همین مرورگر ذخیره شده است؛ هیچ‌جا در کد سایت نوشته نمی‌شود.";
+      publishBtn.removeAttribute("title");
+    } else {
+      publishBtn.setAttribute("title", "برای انتشار اول توکن گیت‌هاب را وصل کن");
+    }
+  }
+  function setConnectBusy(on){
+    connectBtn.disabled = !!on;
+    connectBtn.textContent = on ? "در حال بررسی…" : "بررسی و اتصال";
+    connectBtn.setAttribute("aria-busy", on ? "true" : "false");
+  }
+
+  function errRepo(status){
+    if (status === 401) return "توکن درست نیست یا منقضی شده. یک توکن تازه بساز.";
+    if (status === 403) return "گیت‌هاب اجازهٔ دسترسی نداد. مطمئن شو توکن به ریپوی amir-zarei-mind دسترسی دارد.";
+    if (status === 404) return "ریپوی amir-zarei-mind با این توکن پیدا نشد. در بخش Repository access ریپو را انتخاب کن.";
+    return "گیت‌هاب خطا داد (" + faDigits(status) + "). کمی بعد دوباره امتحان کن.";
+  }
+  function errContents(status){
+    if (status === 401 || status === 403 || status === 404) {
+      return "به ریپو وصل شدی، اما اجازهٔ خواندن content.json را نداری. در تنظیمات توکن، Contents را Read and write کن.";
+    }
+    return "خواندن content.json از گیت‌هاب ممکن نشد (" + faDigits(status) + ").";
+  }
+
+  /* ------------------------------------------------------------------
+     Live content sync
+  ------------------------------------------------------------------ */
+  // Called with freshly-read online content. Keeps a local draft that differs.
+  function reconcileLive(live){
+    var clean = coerce(live);
+    var liveStr = JSON.stringify(clean);
+    baseline = liveStr;
+    var cur = JSON.stringify(snapshot());
+    var draft = readDraft();
+    if (cur === liveStr || (bootUntouched && !draft)) {
+      applyToForm(clean, {clearDraft: true});
+    }
+    updateSaveState();
+  }
+
+  async function loadRawLive(){
+    try {
+      var res = await fetch(CFG.raw + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("http " + res.status);
+      var live = await res.json();
+      if (connected) return; // a token connection already loaded the freshest copy
+      reconcileLive(live);
+    } catch (e) {
+      updateSaveState();
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     GitHub connection
+  ------------------------------------------------------------------ */
+  async function connectWithToken(t, opts){
+    opts = opts || {};
+    clearConnectError();
+    setConnectBusy(true);
+    try {
+      var repoRes = await fetch(API + "/repos/" + CFG.owner + "/" + CFG.repo, {
+        method: "GET", headers: ghHeaders(t), cache: "no-store"
+      });
+      if (!repoRes.ok) {
+        if (opts.silent && (repoRes.status === 401 || repoRes.status === 404)) {
+          token = "";
+          lsRemove(TOKEN_KEY);
+        }
+        showConnectError(errRepo(repoRes.status));
+        return false;
+      }
+      var repo = null;
+      try { repo = await repoRes.json(); } catch (e) {}
+
+      var contentRes = await fetch(API + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + CFG.path + "?ref=" + encodeURIComponent(CFG.branch), {
+        method: "GET", headers: ghHeaders(t), cache: "no-store"
+      });
+      if (!contentRes.ok) {
+        if (opts.silent && (contentRes.status === 401 || contentRes.status === 403 || contentRes.status === 404)) {
+          token = "";
+          lsRemove(TOKEN_KEY);
+        }
+        showConnectError(errContents(contentRes.status));
+        return false;
+      }
+      var cData = await contentRes.json();
+      var live = JSON.parse(b64ToUtf8(cData && cData.content ? cData.content : ""));
+      var nextSha = (cData && cData.sha) ? cData.sha : null;
+
+      token = t;
+      lsSet(TOKEN_KEY, t);
+      connected = true;
+      readOnly = !!(repo && repo.permissions && repo.permissions.push === false);
+      sha = nextSha;
+      clearConnectError();
+      updateConnectUI();
+      reconcileLive(live);
+
+      if (!opts.silent) {
+        var same = JSON.stringify(snapshot()) === baseline;
+        toast(same ? "متصل شد و آخرین نسخهٔ آنلاین بارگذاری شد." : "متصل شد؛ پیش‌نویس محلی‌ات حفظ شد و می‌توانی منتشرش کنی.");
+      }
+      return true;
+    } catch (err) {
+      showConnectError("اتصال به گیت‌هاب برقرار نشد. اینترنت را چک کن و دوباره امتحان کن.");
+      return false;
+    } finally {
+      setConnectBusy(false);
+    }
+  }
+
+  function disconnect(){
+    token = "";
+    connected = false;
+    readOnly = false;
+    sha = null;
+    lsRemove(TOKEN_KEY);
+    clearConnectError();
+    updateConnectUI();
+    updateSaveState();
+    toast("اتصال قطع شد و توکن از این مرورگر حذف شد.");
+  }
+
+  async function refreshFromGitHub(){
+    if (refreshBtn.disabled) return;
+    refreshBtn.disabled = true;
+    var oldLabel = refreshBtn.textContent;
+    refreshBtn.textContent = "در حال دریافت…";
+    try {
+      var live;
+      if (connected && token) {
+        var res = await fetch(API + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + CFG.path + "?ref=" + encodeURIComponent(CFG.branch), {
+          headers: ghHeaders(token), cache: "no-store"
+        });
+        if (!res.ok) { var e1 = new Error("http " + res.status); e1.status = res.status; throw e1; }
+        var data = await res.json();
+        sha = (data && data.sha) ? data.sha : sha;
+        live = JSON.parse(b64ToUtf8(data && data.content ? data.content : ""));
+      } else {
+        var r2 = await fetch(CFG.raw + "?t=" + Date.now(), { cache: "no-store" });
+        if (!r2.ok) throw new Error("http " + r2.status);
+        live = await r2.json();
+      }
+      var clean = coerce(live);
+      applyToForm(clean, {clearDraft: true});
+      baseline = JSON.stringify(clean);
+      bootUntouched = false;
+      updateSaveState();
+      toast("آخرین نسخهٔ آنلاین بارگذاری شد.");
+    } catch (err) {
+      toast(err && err.status
+        ? "دریافت از گیت‌هاب ناموفق بود (" + faDigits(err.status) + ")."
+        : "دریافت نسخهٔ آنلاین ناموفق بود. اتصال را چک کن.");
+    } finally {
+      refreshBtn.disabled = false;
+      refreshBtn.textContent = oldLabel;
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Publish / draft / reset
+  ------------------------------------------------------------------ */
+  function clearInvalid(){
+    TEXT_KEYS.forEach(function(k){
+      fieldEls[k].classList.remove("is-invalid");
+      fieldEls[k].removeAttribute("aria-invalid");
+    });
+  }
+  function markInvalid(keys){
+    keys.forEach(function(k){
+      fieldEls[k].classList.add("is-invalid");
+      fieldEls[k].setAttribute("aria-invalid", "true");
+    });
+    if (keys.length) {
+      fieldEls[keys[0]].focus({ preventScroll: false });
+    }
+  }
+  function setPublishBusy(on){
+    publishBtn.disabled = !!on;
+    draftBtn.disabled = !!on;
+    resetBtn.disabled = !!on;
+    var label = publishBtn.querySelector(".btn-label");
+    if (label) label.textContent = on ? "در حال انتشار…" : "انتشار در سایت";
+    publishBtn.setAttribute("aria-busy", on ? "true" : "false");
+  }
+
+  async function publish(){
+    if (busyPublish) return;
+    if (!connected || !token) {
+      toast("برای انتشار، اول توکن گیت‌هاب را وصل کن.");
+      try { $("#connectCard").scrollIntoView({behavior: "smooth", block: "start"}); } catch (e) {}
+      setTimeout(function(){ if (!tokenForm.hidden) tokenInput.focus(); }, 380);
+      return;
+    }
+
+    var c = snapshot();
+    var missing = TEXT_KEYS.filter(function(k){ return !c[k]; });
+    if (missing.length) {
+      markInvalid(missing);
+      toast("این بخش‌ها نباید خالی باشند: " + missing.map(function(k){ return LABELS[k]; }).join("، "));
+      return;
+    }
+    clearInvalid();
+
+    if (sha && JSON.stringify(c) === baseline) {
+      toast("تغییری نسبت به نسخهٔ آنلاین وجود ندارد.");
+      return;
+    }
+    if (!window.confirm("متن‌ها و ظاهر جدید روی سایت اصلی منتشر شود؟")) return;
+
+    busyPublish = true;
+    setPublishBusy(true);
+    try {
+      var body = {
+        message: "Update site content — " + new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC",
+        content: utf8ToB64(JSON.stringify(c, null, 2) + "\n"),
+        branch: CFG.branch
+      };
+      if (sha) body.sha = sha;
+
+      var res = await fetch(API + "/repos/" + CFG.owner + "/" + CFG.repo + "/contents/" + CFG.path, {
+        method: "PUT", headers: ghHeaders(token), body: JSON.stringify(body), cache: "no-store"
+      });
+
+      if (!res.ok) {
+        var status = res.status;
+        if (status === 409 || status === 422) {
+          toast("نسخهٔ آنلاین عوض شده؛ اول «به‌روزرسانی از گیت‌هاب» را بزن، بعد دوباره منتشر کن.");
+        } else if (status === 401) {
+          toast("توکن نامعتبر یا منقضی شده. دوباره وصل شو.");
+        } else if (status === 403) {
+          toast("توکن دسترسی نوشتن ندارد. در تنظیمات توکن، Contents را Read and write کن.");
+        } else if (status === 404) {
+          toast("ریپو یا فایل پیدا نشد؛ مطمئن شو توکن به amir-zarei-mind دسترسی دارد.");
+        } else {
+          toast("گیت‌هاب خطا داد (" + faDigits(status) + "). کمی بعد دوباره امتحان کن.");
+        }
+        return;
+      }
+
+      var data = null;
+      try { data = await res.json(); } catch (e) {}
+      if (data && data.content && data.content.sha) sha = data.content.sha;
+      baseline = JSON.stringify(c);
+      bootUntouched = false;
+      cancelDraftTimer();
+      lsRemove(DRAFT_KEY);
+      updateSaveState("published", new Date());
+      toast("منتشر شد! سایت تا چند لحظهٔ دیگر به‌روز می‌شود.");
+    } catch (err) {
+      toast("انتشار انجام نشد. اتصال اینترنت را چک کن و دوباره امتحان کن.");
+    } finally {
+      busyPublish = false;
+      setPublishBusy(false);
+    }
+  }
+
+  function resetAll(){
+    if (!window.confirm("همهٔ متن‌ها و ظاهر به حالت پیش‌فرض برگردد؟ (تا وقتی منتشر نکنی، سایت عوض نمی‌شود.)")) return;
+    bootUntouched = false;
+    applyToForm(DEFAULTS);
+    clearInvalid();
+    updateSaveState();
+    scheduleDraft();
+    toast("به حالت پیش‌فرض برگشت؛ برای اعمال روی سایت، «انتشار در سایت» را بزن.");
+  }
+
+  /* ------------------------------------------------------------------
+     Events
+  ------------------------------------------------------------------ */
+  TEXT_KEYS.forEach(function(k){
+    var el = fieldEls[k];
+    el.addEventListener("input", function(){
+      if (el.classList.contains("is-invalid")) {
+        el.classList.remove("is-invalid");
+        el.removeAttribute("aria-invalid");
+      }
+      onEdit();
+    });
+  });
+
+  fontRadios.forEach(function(r){
+    r.addEventListener("change", function(){ if (r.checked) onEdit(); });
+  });
+  glowInput.addEventListener("input", function(){
+    glowOut.textContent = faDigits(glowInput.value) + "٪";
+    onEdit();
+  });
+  grainInput.addEventListener("change", onEdit);
+
+  // Preview device toggle
+  var deviceBtns = $$(".device-btn");
+  deviceBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      deviceBtns.forEach(function(b){
+        var active = (b === btn);
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      stage.classList.toggle("is-mobile", btn.getAttribute("data-view") === "mobile");
+    });
+  });
+
+  // Preview iframe handshake (send the editor state on load and once more after fonts settle)
+  frame.addEventListener("load", function(){
+    sendPreview();
+    setTimeout(sendPreview, 160);
+    setTimeout(sendPreview, 650);
+  });
+
+  // Token form
+  connectBtn.addEventListener("click", function(){
+    var v = tokenInput.value.trim();
+    if (!v) {
+      tokenInput.classList.add("is-invalid");
+      tokenInput.setAttribute("aria-invalid", "true");
+      showConnectError("اول توکن گیت‌هاب را وارد کن.");
+      tokenInput.focus();
+      return;
+    }
+    tokenInput.classList.remove("is-invalid");
+    tokenInput.removeAttribute("aria-invalid");
+    connectWithToken(v, { silent: false });
+  });
+  tokenInput.addEventListener("input", function(){
+    if (tokenInput.classList.contains("is-invalid")) {
+      tokenInput.classList.remove("is-invalid");
+      tokenInput.removeAttribute("aria-invalid");
+    }
+    clearConnectError();
+  });
+  tokenInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter") { e.preventDefault(); connectBtn.click(); }
+  });
+
+  disconnectBtn.addEventListener("click", function(){
+    if (window.confirm("اتصال قطع شود و توکن از این مرورگر حذف شود؟")) disconnect();
+  });
+  refreshBtn.addEventListener("click", refreshFromGitHub);
+
+  // Actions
+  draftBtn.addEventListener("click", function(){ saveDraft(false); });
+  resetBtn.addEventListener("click", resetAll);
+  publishBtn.addEventListener("click", publish);
+
+  // Ctrl/Cmd + S saves the local draft
+  document.addEventListener("keydown", function(e){
+    if ((e.ctrlKey || e.metaKey) && (e.key === "s" || e.key === "S")) {
+      e.preventDefault();
+      saveDraft(false);
+    }
+  });
+
+  /* ------------------------------------------------------------------
+     Boot
+  ------------------------------------------------------------------ */
+  token = lsGet(TOKEN_KEY);
+  var bootDraft = readDraft();
+  if (bootDraft) applyToForm(bootDraft.content);
+  else applyToForm(DEFAULTS);
+  updateConnectUI();
+  updateSaveState();
+
+  if (token) {
+    connectWithToken(token, { silent: true });
+  } else {
+    loadRawLive();
+  }
+})();
+</script>
+</body>
+</html>
